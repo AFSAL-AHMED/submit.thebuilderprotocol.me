@@ -772,9 +772,9 @@ body {
 
 .field-textarea--body {
   flex: 1;
-  min-height: 380px;
-  font-size: 12.5px;
-  line-height: 1.8;
+  min-height: 170px;
+  font-size: 12px;
+  line-height: 1.7;
   tab-size: 2;
 }
 
@@ -1414,4 +1414,144 @@ body {
     overflow-x: auto;
     max-width: 60%;
   }
+}
+
+
+/* ──────────────────────────────────────────
+   SHIPPED 2026 — EXPRESS MATRIX ADDITIONS
+   ────────────────────────────────────────── */
+.stream-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 16px;
+  background: var(--bg-subtle);
+  border-bottom: 1px solid var(--border-sharp);
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  flex-wrap: wrap;
+}
+
+.stream-banner__label {
+  color: var(--fg-muted);
+  font-weight: 700;
+}
+
+.stream-banner__value {
+  color: var(--highlight);
+  font-weight: 700;
+  flex: 1;
+}
+
+.stream-banner__mode {
+  color: var(--success);
+  font-weight: 600;
+}
+
+/* Terminal File Dropzone */
+.dropzone {
+  margin-top: 10px;
+  border: 1px dashed var(--border);
+  background: var(--bg-subtle);
+  padding: 14px 16px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+  border-radius: 0;
+}
+
+.dropzone:hover,
+.dropzone:focus {
+  border-color: var(--highlight);
+  background: rgba(192, 255, 0, 0.03);
+  outline: none;
+}
+
+.dropzone.dropzone--dragover {
+  border-color: var(--highlight);
+  border-style: solid;
+  background: rgba(192, 255, 0, 0.08);
+}
+
+.dropzone__prompt {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 4px;
+}
+
+.dropzone__icon {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--highlight);
+}
+
+.dropzone__text {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--fg);
+  letter-spacing: 0.04em;
+}
+
+.dropzone__meta {
+  font-size: 9.5px;
+  color: var(--fg-muted);
+  letter-spacing: 0.06em;
+}
+
+.dropzone__file-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.dropzone__file-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11.5px;
+}
+
+.dropzone__file-tag {
+  color: var(--success);
+  font-weight: 700;
+}
+
+.dropzone__file-name {
+  color: var(--accent);
+  font-weight: 600;
+  word-break: break-all;
+}
+
+.dropzone__file-size {
+  color: var(--fg-dim);
+  font-size: 10.5px;
+}
+
+.dropzone__remove-btn {
+  color: var(--error);
+  border-color: var(--error);
+}
+
+.dropzone__remove-btn:hover {
+  background: rgba(255, 59, 59, 0.12);
+  color: var(--error);
+  border-color: var(--error);
+}
+
+.dropzone__error {
+  margin-top: 6px;
+  font-size: 10.5px;
+  color: var(--error);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.check-row--consent {
+  padding: 6px 0;
+  border-bottom: none;
 }
