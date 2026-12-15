@@ -10,7 +10,7 @@
   // SUPABASE CONFIGURATION
   // Replace these two values with your Supabase Project URL & Anon Key
   // ──────────────────────────────────────────
-  const SUPABASE_URL = 'https://pembsmaebrjwktxnsjqx.supabase.co/rest/v1/';
+  const SUPABASE_URL = 'https://pembsmaebrjwktxnsjqx.supabase.co';
   const SUPABASE_ANON_KEY = 'sb_publishable_1gNWu3Z063RLE4jxNGDmiQ_EsXz1K9c';
   const SUPABASE_BUCKET = 'manuscripts';
   const SUPABASE_TABLE = 'yearbook_submissions';
