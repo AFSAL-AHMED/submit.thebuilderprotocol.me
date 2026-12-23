@@ -95,15 +95,6 @@
   const payloadSummary = document.getElementById('payloadSummary');
   const checkIsbnConsent = document.getElementById('checkIsbnConsent');
 
-  const fileDropzone = document.getElementById('fileDropzone');
-  const payloadFileInput = document.getElementById('payloadFileInput');
-  const dropzonePrompt = document.getElementById('dropzonePrompt');
-  const selectedFileBar = document.getElementById('selectedFileBar');
-  const selectedFileName = document.getElementById('selectedFileName');
-  const selectedFileSize = document.getElementById('selectedFileSize');
-  const removeFileBtn = document.getElementById('removeFileBtn');
-  const dropzoneError = document.getElementById('dropzoneError');
-
   const charCounter = document.getElementById('charCounter');
   const footerWordCount = document.getElementById('footerWordCount');
   const submitBtn = document.getElementById('submitBtn');
@@ -112,108 +103,6 @@
   const protocolStatus = document.getElementById('protocolStatus');
   const footerStatus = document.getElementById('footerStatus');
   const steps = document.querySelectorAll('.step');
-
-  let selectedFile = null;
-  const MAX_FILE_BYTES = 15 * 1024 * 1024; // 15 MB
-  const ALLOWED_EXTENSIONS = ['.pdf', '.docx', '.md'];
-
-  // ──────────────────────────────────────────
-  // FILE DROPZONE & VALIDATION
-  // ──────────────────────────────────────────
-  function formatFileSize(bytes) {
-    if (bytes < 1024) return `${bytes} B`;
-    if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
-    return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
-  }
-
-  function showDropzoneError(msg) {
-    if (!dropzoneError) return;
-    dropzoneError.textContent = `[ERROR] ${msg}`;
-    dropzoneError.style.display = 'block';
-  }
-
-  function clearDropzoneError() {
-    if (!dropzoneError) return;
-    dropzoneError.textContent = '';
-    dropzoneError.style.display = 'none';
-  }
-
-  function handleSelectedFile(file) {
-    clearDropzoneError();
-    if (!file) return;
-
-    const lowerName = file.name.toLowerCase();
-    const hasValidExt = ALLOWED_EXTENSIONS.some(ext => lowerName.endsWith(ext));
-
-    if (!hasValidExt) {
-      showDropzoneError('UNSUPPORTED FORMAT. ONLY .PDF, .DOCX, OR .MD FILES ARE ACCEPTED.');
-      return;
-    }
-
-    if (file.size > MAX_FILE_BYTES) {
-      showDropzoneError(`FILE EXCEEDS 15 MB LIMIT (${formatFileSize(file.size)}).`);
-      return;
-    }
-
-    selectedFile = file;
-    if (selectedFileName) selectedFileName.textContent = file.name;
-    if (selectedFileSize) selectedFileSize.textContent = `(${formatFileSize(file.size)})`;
-    if (dropzonePrompt) dropzonePrompt.style.display = 'none';
-    if (selectedFileBar) selectedFileBar.style.display = 'flex';
-
-    validateProtocol();
-  }
-
-  function clearSelectedFile(e) {
-    if (e) e.stopPropagation();
-    selectedFile = null;
-    if (payloadFileInput) payloadFileInput.value = '';
-    if (dropzonePrompt) dropzonePrompt.style.display = 'flex';
-    if (selectedFileBar) selectedFileBar.style.display = 'none';
-    clearDropzoneError();
-    validateProtocol();
-  }
-
-  if (fileDropzone && payloadFileInput) {
-    fileDropzone.addEventListener('click', (e) => {
-      if (e.target === removeFileBtn || (removeFileBtn && removeFileBtn.contains(e.target))) return;
-      payloadFileInput.click();
-    });
-
-    fileDropzone.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        payloadFileInput.click();
-      }
-    });
-
-    payloadFileInput.addEventListener('change', (e) => {
-      if (e.target.files && e.target.files[0]) {
-        handleSelectedFile(e.target.files[0]);
-      }
-    });
-
-    fileDropzone.addEventListener('dragover', (e) => {
-      e.preventDefault();
-      fileDropzone.classList.add('dropzone--dragover');
-    });
-
-    fileDropzone.addEventListener('dragleave', () => {
-      fileDropzone.classList.remove('dropzone--dragover');
-    });
-
-    fileDropzone.addEventListener('drop', (e) => {
-      e.preventDefault();
-      fileDropzone.classList.remove('dropzone--dragover');
-      if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) {
-        handleSelectedFile(e.dataTransfer.files[0]);
-      }
-    });
-  }
-
-  if (removeFileBtn) {
-    removeFileBtn.addEventListener('click', clearSelectedFile);
-  }
 
   // ──────────────────────────────────────────
   // WORD COUNTER & TAB INDENT
@@ -225,7 +114,7 @@
 
     if (charCounter) {
       charCounter.textContent = `WORDS: ${words} (RECOMMENDED: 150–800 WORDS)`;
-      charCounter.classList.toggle('char-counter--valid', words >= 150 || selectedFile !== null);
+      charCounter.classList.toggle('char-counter--valid', words >= 150);
     }
 
     if (footerWordCount) {
@@ -274,8 +163,7 @@
       projectTitle && projectTitle.value.trim().length > 0 &&
       repoOrDemoUrl && isValidUrl(repoOrDemoUrl.value);
 
-    const hasText = payloadSummary && payloadSummary.value.trim().length > 0;
-    const s3 = hasText || selectedFile !== null;
+    const s3 = payloadSummary && payloadSummary.value.trim().length > 0;
 
     const s4 = checkIsbnConsent && checkIsbnConsent.checked;
 
@@ -306,7 +194,7 @@
         const missing = [];
         if (!s1) missing.push('AUTHOR_RECORD');
         if (!s2) missing.push('PROJECT_&_URL');
-        if (!s3) missing.push('SUMMARY_OR_FILE');
+        if (!s3) missing.push('SUMMARY');
         if (!s4) missing.push('CONSENT');
         compilerStatusValue.textContent = `AWAITING: ${missing.join(' • ')}`;
         compilerStatusValue.className = 'action-compiler__status-value';
@@ -346,24 +234,7 @@
         compilerStatusValue.className = 'action-compiler__status-value';
       }
 
-      let uploadedFilePath = null;
-
       try {
-        // 1. Upload file to Supabase Storage if attached & Supabase is configured
-        if (supabaseClient && selectedFile) {
-          const safeName = selectedFile.name.replace(/[^a-zA-Z0-9._-]/g, '_');
-          const storagePath = `${txHash}/${safeName}`;
-          const { error: uploadError } = await supabaseClient.storage
-            .from(SUPABASE_BUCKET)
-            .upload(storagePath, selectedFile, {
-              cacheControl: '3600',
-              upsert: false
-            });
-
-          if (uploadError) throw uploadError;
-          uploadedFilePath = storagePath;
-        }
-
         const record = {
           tx_hash: txHash,
           stream: 'ISBN_YEARBOOK_2026',
@@ -373,10 +244,10 @@
           profile_url: profileUrl.value.trim(),
           project_title: projectTitle.value.trim(),
           repo_or_demo_url: repoOrDemoUrl.value.trim(),
-          payload_summary: payloadSummary.value.trim() || null,
-          file_name: selectedFile ? selectedFile.name : null,
-          file_size: selectedFile ? selectedFile.size : null,
-          file_path: uploadedFilePath,
+          payload_summary: payloadSummary.value.trim(),
+          file_name: null,
+          file_size: null,
+          file_path: null,
           consent_accepted: true,
           status: 'Received',
           created_at: new Date().toISOString()

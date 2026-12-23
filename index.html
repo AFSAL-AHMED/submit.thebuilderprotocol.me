@@ -201,9 +201,9 @@
               <span class="step__title">HYBRID PAYLOAD INPUT</span>
             </div>
             <div class="step__body">
-              Either paste a concise technical summary/abstract (150–800 words) directly into the editor OR drag-and-drop a .pdf / .docx / .md manuscript (max 15 MB).
+              Paste a concise technical summary or abstract (150–800 words) describing what you built, the architecture, and key results.
             </div>
-            <div class="step__rule">RULE: At least one payload (text summary OR file) is required.</div>
+            <div class="step__rule">RULE: Technical summary required.</div>
           </div>
 
           <div class="step" data-step="4" id="step4">
@@ -303,37 +303,16 @@
             </div>
           </div>
 
-          <!-- INPUT 7: HYBRID PAYLOAD INPUT (PASTE OR FILE DROP) -->
+          <!-- INPUT 7: PAYLOAD INPUT (TECHNICAL SUMMARY) -->
           <div class="editor-section editor-section--body">
             <div class="editor-section__label">
-              <span>[07 // PAYLOAD_INPUT (PASTE SUMMARY OR DROP MANUSCRIPT)]</span>
+              <span>[07 // PAYLOAD_INPUT (TECHNICAL SUMMARY / ABSTRACT)]</span>
               <span class="char-counter" id="charCounter">WORDS: 0 (RECOMMENDED: 150–800 WORDS)</span>
             </div>
 
-            <textarea id="payloadSummary" class="field-input field-textarea field-textarea--body" placeholder="OPTION A — PASTE CONCISE TECHNICAL SUMMARY / ABSTRACT (150–800 words):
+            <textarea id="payloadSummary" class="field-input field-textarea field-textarea--body" placeholder="PASTE CONCISE TECHNICAL SUMMARY / ABSTRACT (150–800 words):
 
-Describe what you built, the core architecture or research insight, benchmarks/results, and key engineering lessons learned.
-
-(Or skip typing and drop your .pdf / .docx / .md manuscript file in the terminal dropzone below.)" rows="10"></textarea>
-
-            <!-- TERMINAL FILE DROPZONE -->
-            <div class="dropzone" id="fileDropzone" tabindex="0" role="button" aria-label="Upload manuscript file (.pdf, .docx, .md, max 15 MB)">
-              <input type="file" id="payloadFileInput" accept=".pdf,.docx,.md" hidden />
-              <div class="dropzone__prompt" id="dropzonePrompt">
-                <span class="dropzone__icon">[ ↑ ]</span>
-                <span class="dropzone__text">OPTION B — DRAG &amp; DROP MANUSCRIPT FILE HERE OR <u>CLICK TO BROWSE</u></span>
-                <span class="dropzone__meta">ACCEPTED: .PDF, .DOCX, .MD │ MAX SIZE: 15 MB</span>
-              </div>
-              <div class="dropzone__file-bar" id="selectedFileBar" style="display:none;">
-                <div class="dropzone__file-info">
-                  <span class="dropzone__file-tag">[FILE_ATTACHED]</span>
-                  <span class="dropzone__file-name" id="selectedFileName">manuscript.pdf</span>
-                  <span class="dropzone__file-size" id="selectedFileSize">(0.00 MB)</span>
-                </div>
-                <button type="button" class="toolbar-btn dropzone__remove-btn" id="removeFileBtn">[ REMOVE_FILE × ]</button>
-              </div>
-            </div>
-            <div class="dropzone__error" id="dropzoneError" style="display:none;"></div>
+Describe what you built, the core architecture or research insight, benchmarks/results, and key engineering lessons learned." rows="12" required></textarea>
           </div>
 
           <!-- SINGLE MANDATORY LEGAL CONSENT CHECKBOX -->
