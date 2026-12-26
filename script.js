@@ -2,7 +2,7 @@
   'use strict';
 
   // Replace with your deployed Cloudflare Worker endpoint URL
-  const WORKER_URL = '<YOUR_WORKER_URL>';
+  const WORKER_URL = 'https://tbp-submit-worker.thebuilderprotocol.workers.dev';
 
   // ──────────────────────────────────────────
   // THEME TOGGLE (LIGHT / DARK)
