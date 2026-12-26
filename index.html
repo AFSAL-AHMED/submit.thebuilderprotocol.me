@@ -1,622 +1,245 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TBP SUBMIT // SHIPPED 2026 — ISBN YEARBOOK PORTAL</title>
+  <title>Submit Manuscript — The Builder Protocol</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
-  <!-- Supabase JS Client v2 -->
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 </head>
 <body>
 
-  <!-- =========================================================
-       SYSTEM HEADER & NAVIGATION BAR
-       ========================================================= -->
-  <header class="sys-header">
-    <div class="sys-header__left">
-      <span class="sys-header__logo" onclick="switchView('editor')">TBP://SUBMIT</span>
-      <span class="sys-header__sep">│</span>
-      <span class="sys-header__badge">SHIPPED 2026 // ISBN_YEARBOOK_2026</span>
-      <span class="sys-header__sep">│</span>
-      <span class="sys-header__version">v3.1.0</span>
-    </div>
-
-    <!-- Navigation Tabs -->
-    <nav class="sys-nav">
-      <button class="nav-btn" data-view="portal" onclick="switchView('portal')">[01_PORTAL_OVERVIEW]</button>
-      <button class="nav-btn active" data-view="editor" onclick="switchView('editor')">[02_EXPRESS_MATRIX]</button>
-      <button class="nav-btn" data-view="guidelines" onclick="switchView('guidelines')">[03_EDITORIAL_GUIDELINES]</button>
-      <button class="nav-btn" data-view="policies" onclick="switchView('policies')">[04_POLICIES_&_RIGHTS]</button>
-      <button class="nav-btn" data-view="faq" onclick="switchView('faq')">[05_FAQ]</button>
-      <button class="nav-btn nav-btn--admin" data-view="desk" onclick="switchView('desk')">[06_EDITORIAL_DESK]</button>
-    </nav>
-
-    <div class="sys-header__right">
-      <span class="sys-header__clock" id="sysClock">00:00:00</span>
-      <span class="sys-header__sep">│</span>
-      <span class="sys-header__session" id="sysSession">SESSION_NULL</span>
+  <!-- TOP MASTHEAD -->
+  <header class="masthead">
+    <div class="masthead__inner">
+      <div class="masthead__brand">
+        <a href="https://article.thebuilderprotocol.me" class="masthead__back" title="Back to The Builder Protocol">← article.thebuilderprotocol.me</a>
+        <span class="masthead__sep">/</span>
+        <span class="masthead__title">SUBMIT.THEBUILDERPROTOCOL.ME</span>
+      </div>
+      <nav class="masthead__actions">
+        <a href="/shipped-2026/" class="masthead__pill">SHIPPED 2026 →</a>
+        <button type="button" id="themeToggle" class="theme-toggle" aria-label="Toggle Dark Mode">
+          <span class="theme-toggle__label">DARK MODE</span>
+        </button>
+      </nav>
     </div>
   </header>
 
-  <!-- =========================================================
-       VIEW 1: PORTAL OVERVIEW (HOMEPAGE & SHIPPED 2026 BRIEF)
-       ========================================================= -->
-  <section id="view-portal" class="view-panel">
-    <!-- Hero Banner -->
-    <div class="portal-hero">
-      <div class="portal-hero__meta">
-        <span class="tag">[STREAM: ISBN_YEARBOOK_2026]</span>
-        <span class="tag">SHIPPED 2026 DIGITAL MONOGRAPH</span>
-        <span class="tag">submit.thebuilderprotocol.me</span>
-      </div>
-      <h1 class="portal-hero__title">SHIPPED 2026.<br>YOUR ENGINEERING, PUBLISHED WITH AN ISBN.</h1>
-      <p class="portal-hero__lead">
-        The official year-end anthology of <strong>The Builder Protocol Press</strong>. Submit your original systems, research papers, or technical builds via our 60-second Express Payload Matrix to be considered for an authored chapter in the <strong>2026 ISBN Digital Monograph</strong>.
+  <!-- MAIN EDITORIAL CONTAINER -->
+  <main class="container">
+
+    <!-- HERO / INTRO -->
+    <section class="intro">
+      <div class="intro__kicker">MANUSCRIPT SUBMISSION GATEWAY</div>
+      <h1 class="intro__headline">Submit an Article to The Builder Protocol</h1>
+      <p class="intro__deck">
+        Original technical explainers, research analyses, founder stories, and architectural critiques. Accepted manuscripts are published under author-retained copyright via GitHub Pull Request review.
       </p>
-      <div class="portal-hero__actions">
-        <button class="btn btn--primary" onclick="switchView('editor')">[ OPEN EXPRESS PAYLOAD MATRIX → ]</button>
-        <button class="btn btn--outline" onclick="switchView('guidelines')">[ READ MONOGRAPH RULES ]</button>
-        <button class="btn btn--ghost" onclick="switchView('desk')">[ EDITORIAL DESK ]</button>
-      </div>
-      <div class="portal-hero__metrics">
-        <div class="metric-block">
-          <div class="metric-block__label">ACTIVE STREAM</div>
-          <div class="metric-block__val">ISBN_YEARBOOK_2026</div>
+    </section>
+
+    <!-- CONFIRMATION SCREEN (HIDDEN UNTIL SUBMIT) -->
+    <section id="confirmationScreen" class="confirmation" hidden>
+      <div class="confirmation__badge">PAYLOAD RECEIVED // EDITORIAL PR OPENED</div>
+      <h2 class="confirmation__title">Manuscript Submitted for Review</h2>
+      <p class="confirmation__text">
+        Your manuscript has been committed to the editorial repository. Track its review status or discuss edits directly on the Pull Request below.
+      </p>
+      <div class="confirmation__meta">
+        <div class="meta-row">
+          <span class="meta-row__label">GENERATED SLUG</span>
+          <code class="meta-row__value" id="confirmSlug">—</code>
         </div>
-        <div class="metric-block">
-          <div class="metric-block__label">SUBMISSION TIME</div>
-          <div class="metric-block__val">&lt; 60 SECONDS</div>
-        </div>
-        <div class="metric-block">
-          <div class="metric-block__label">COPYRIGHT REGIME</div>
-          <div class="metric-block__val">100% AUTHOR-RETAINED</div>
-        </div>
-        <div class="metric-block">
-          <div class="metric-block__label">SUBMISSION COST</div>
-          <div class="metric-block__val">$0.00 // FREE</div>
+        <div class="meta-row">
+          <span class="meta-row__label">PULL REQUEST</span>
+          <a id="confirmPrUrl" href="#" target="_blank" rel="noopener" class="meta-row__link">—</a>
         </div>
       </div>
-    </div>
+      <div class="confirmation__actions">
+        <a id="confirmPrBtn" href="#" target="_blank" rel="noopener" class="btn btn--primary">View GitHub Pull Request →</a>
+        <a href="https://article.thebuilderprotocol.me" class="btn btn--secondary">Back to article.thebuilderprotocol.me</a>
+        <button type="button" id="submitAnotherBtn" class="btn btn--ghost">Submit Another Manuscript</button>
+      </div>
+    </section>
 
-    <!-- 5 Core Questions Grid -->
-    <div class="section-divider">
-      <span>[SYSTEM_FOUNDATION // THE 5 PILLARS]</span>
-    </div>
+    <!-- SUBMISSION FORM -->
+    <form id="manuscriptForm" class="editorial-form" novalidate>
 
-    <div class="five-pillars-grid">
-      <div class="pillar-card">
-        <div class="pillar-card__num">[01]</div>
-        <h3 class="pillar-card__title">WHAT CAN I SUBMIT?</h3>
-        <p>Original engineering systems, software/hardware builds, AI &amp; ML architectures, research insights, and technical case studies shipped in 2026. Paste a summary or drop a PDF/DOCX/MD manuscript.</p>
-        <div class="pillar-card__link" onclick="switchView('guidelines')">VIEW GUIDELINES →</div>
-      </div>
-      <div class="pillar-card">
-        <div class="pillar-card__num">[02]</div>
-        <h3 class="pillar-card__title">WHAT RULES MUST I FOLLOW?</h3>
-        <p>Work must be your original engineering. Provide verifiable repository/demo links and accurate affiliation for the ISBN chapter record. Zero promotional fluff or fabricated benchmarks.</p>
-        <div class="pillar-card__link" onclick="switchView('guidelines')">VIEW COMPLETE RULES →</div>
-      </div>
-      <div class="pillar-card">
-        <div class="pillar-card__num">[03]</div>
-        <h3 class="pillar-card__title">HOW DO I SUBMIT?</h3>
-        <p>Complete the 7-field Express Payload Matrix in under 60 seconds: author record, affiliation, profile, project title, repo/demo URL, and your summary or manuscript file.</p>
-        <div class="pillar-card__link" onclick="switchView('editor')">OPEN EXPRESS MATRIX →</div>
-      </div>
-      <div class="pillar-card">
-        <div class="pillar-card__num">[04]</div>
-        <h3 class="pillar-card__title">WHAT HAPPENS AFTER?</h3>
-        <p>Instant TX_HASH receipt generated upon commit. Submissions enter editorial screening, verification, and layout compilation for the SHIPPED 2026 ISBN Digital Monograph.</p>
-        <div class="pillar-card__link" onclick="switchView('policies')">REVIEW PIPELINE →</div>
-      </div>
-      <div class="pillar-card">
-        <div class="pillar-card__num">[05]</div>
-        <h3 class="pillar-card__title">WHAT ARE MY RIGHTS?</h3>
-        <p>You retain 100% copyright ownership of your work. You grant The Builder Protocol Press a non-exclusive license solely to publish it as an authored chapter in the 2026 ISBN Monograph.</p>
-        <div class="pillar-card__link" onclick="switchView('policies')">LEGAL MANIFEST →</div>
-      </div>
-    </div>
-
-    <!-- Editorial Pipeline Diagram -->
-    <div class="section-divider">
-      <span>[WORKFLOW_EXECUTION // SHIPPED 2026 MONOGRAPH PIPELINE]</span>
-    </div>
-
-    <div class="pipeline-track">
-      <div class="pipe-node">
-        <span class="pipe-node__num">01</span>
-        <span class="pipe-node__title">EXPRESS COMMIT</span>
-        <span class="pipe-node__desc">7-field payload stored in Supabase with cryptographic TX_HASH.</span>
-      </div>
-      <div class="pipe-arrow">→</div>
-      <div class="pipe-node">
-        <span class="pipe-node__num">02</span>
-        <span class="pipe-node__title">SCREENING</span>
-        <span class="pipe-node__desc">Repo/demo verification, originality check &amp; scope alignment.</span>
-      </div>
-      <div class="pipe-arrow">→</div>
-      <div class="pipe-node">
-        <span class="pipe-node__num">03</span>
-        <span class="pipe-node__title">CHAPTER EDIT</span>
-        <span class="pipe-node__desc">Editorial polish &amp; Table of Contents indexing for SHIPPED 2026.</span>
-      </div>
-      <div class="pipe-arrow">→</div>
-      <div class="pipe-node">
-        <span class="pipe-node__num">04</span>
-        <span class="pipe-node__title">ISBN RECORD</span>
-        <span class="pipe-node__desc">Author byline &amp; affiliation locked into official ISBN metadata.</span>
-      </div>
-      <div class="pipe-arrow">→</div>
-      <div class="pipe-node pipe-node--success">
-        <span class="pipe-node__num">05</span>
-        <span class="pipe-node__title">PUBLISHED</span>
-        <span class="pipe-node__desc">Released globally in the SHIPPED 2026 Digital Monograph.</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- =========================================================
-       VIEW 2: EXPRESS PAYLOAD MATRIX (3-COLUMN ENGINE)
-       ========================================================= -->
-  <section id="view-editor" class="view-panel active">
-    <main class="matrix">
-
-      <!-- LEFT COLUMN: EXPRESS PROTOCOL TRACKER (25%) -->
-      <aside class="col col--left">
-        <div class="col__header">
-          <span class="col__header-tag">[PANEL_L]</span>
-          <span class="col__header-title">HOW IT WORKS</span>
+      <!-- SECTION 1: HEADLINE & CLASSIFICATION -->
+      <div class="form-section">
+        <div class="form-section__header">
+          <span class="form-section__num">01</span>
+          <h2 class="form-section__title">Article &amp; Classification</h2>
         </div>
-        <div class="col__subheader">ISBN_YEARBOOK_2026 // 60-SECOND EXPRESS PROTOCOL</div>
 
-        <div class="protocol-steps">
-          <div class="step" data-step="1" id="step1">
-            <div class="step__header">
-              <span class="step__tag">[STEP_01]</span>
-              <span class="step__title">ISBN CHAPTER IDENTITY</span>
-            </div>
-            <div class="step__body">
-              Supply your full legal name or author byline, active email for acceptance notice, institutional/org affiliation, and your GitHub or LinkedIn profile URL.
-            </div>
-            <div class="step__rule">RULE: Printed verbatim on the SHIPPED 2026 ISBN chapter record.</div>
+        <div class="field">
+          <label for="title" class="field__label">TITLE <span class="req">*</span></label>
+          <input type="text" id="title" name="title" class="field__input field__input--serif" placeholder="e.g., Why Local-First Sync Engines Are Replacing REST" required />
+        </div>
+
+        <div class="field">
+          <label for="deck" class="field__label">DECK / STANDFIRST <span class="req">*</span></label>
+          <input type="text" id="deck" name="deck" class="field__input" placeholder="A concise 1–2 sentence subheadline summarizing your core thesis" required />
+        </div>
+
+        <div class="field-grid">
+          <div class="field">
+            <label for="channel" class="field__label">CHANNEL <span class="req">*</span></label>
+            <select id="channel" name="channel" class="field__select" required>
+              <option value="">Select a channel…</option>
+              <option value="Technology">Technology</option>
+              <option value="Artificial Intelligence">Artificial Intelligence</option>
+              <option value="Startups & Entrepreneurship">Startups &amp; Entrepreneurship</option>
+              <option value="Engineering">Engineering</option>
+              <option value="Research & Science">Research &amp; Science</option>
+              <option value="Open Source">Open Source</option>
+              <option value="Product & Design">Product &amp; Design</option>
+              <option value="Aviation & Space">Aviation &amp; Space</option>
+              <option value="Opinions & Perspectives">Opinions &amp; Perspectives</option>
+              <option value="Builder Stories">Builder Stories</option>
+            </select>
           </div>
 
-          <div class="step" data-step="2" id="step2">
-            <div class="step__header">
-              <span class="step__tag">[STEP_02]</span>
-              <span class="step__title">TOC HEADLINE &amp; ARTIFACT</span>
-            </div>
-            <div class="step__body">
-              Specify your Project Title for the Table of Contents and attach a live GitHub repository, deployed demo, or benchmark URL proving the work exists.
-            </div>
-            <div class="step__rule">RULE: Live URL required for technical verification.</div>
-          </div>
-
-          <div class="step" data-step="3" id="step3">
-            <div class="step__header">
-              <span class="step__tag">[STEP_03]</span>
-              <span class="step__title">HYBRID PAYLOAD INPUT</span>
-            </div>
-            <div class="step__body">
-              Paste a concise technical summary or abstract (150–800 words) describing what you built, the architecture, and key results.
-            </div>
-            <div class="step__rule">RULE: Technical summary required.</div>
-          </div>
-
-          <div class="step" data-step="4" id="step4">
-            <div class="step__header">
-              <span class="step__tag">[STEP_04]</span>
-              <span class="step__title">MONOGRAPH CONSENT</span>
-            </div>
-            <div class="step__body">
-              Confirm originality and grant The Builder Protocol Press a non-exclusive license to publish your chapter in the 2026 ISBN Digital Monograph.
-            </div>
-            <div class="step__rule">RULE: You retain 100% copyright ownership.</div>
-          </div>
-
-          <div class="step" data-step="5" id="step5">
-            <div class="step__header">
-              <span class="step__tag">[STEP_05]</span>
-              <span class="step__title">COMMIT &amp; TX_HASH</span>
-            </div>
-            <div class="step__body">
-              Execute the Commit action to transmit your payload to the Supabase editorial database and generate your verifiable TX_HASH receipt.
-            </div>
-            <div class="step__rule">RULE: Keep your TX_HASH for editorial correspondence.</div>
+          <div class="field">
+            <label for="format" class="field__label">FORMAT <span class="req">*</span></label>
+            <select id="format" name="format" class="field__select" required>
+              <option value="">Select a format…</option>
+              <option value="Technical Explainer">Technical Explainer</option>
+              <option value="Founder Story">Founder Story</option>
+              <option value="Research Analysis">Research Analysis</option>
+              <option value="Opinion & Analysis">Opinion &amp; Analysis</option>
+              <option value="Product Critique">Product Critique</option>
+              <option value="Ecosystem Survey">Ecosystem Survey</option>
+            </select>
           </div>
         </div>
 
-        <div class="col__footer">
-          <span class="col__footer-line">─────────────────────────</span>
-          <div class="col__footer-meta">
-            <span>STREAM: ISBN_YEARBOOK_2026</span>
-            <span>BOOK_TITLE: SHIPPED 2026</span>
-            <span>STATUS: <span id="protocolStatus">0/5 COMPLETE</span></span>
-          </div>
-        </div>
-      </aside>
-
-      <!-- DIVIDER -->
-      <div class="col-divider"></div>
-
-      <!-- CENTER COLUMN: EXPRESS PAYLOAD MATRIX (50%) -->
-      <section class="col col--center">
-        <div class="col__header">
-          <span class="col__header-tag">[PANEL_C]</span>
-          <span class="col__header-title">EXPRESS PAYLOAD MATRIX // SHIPPED 2026</span>
-        </div>
-
-        <!-- STREAM INDICATOR ROW -->
-        <div class="stream-banner">
-          <span class="stream-banner__label">ACTIVE_STREAM:</span>
-          <span class="stream-banner__value">ISBN_YEARBOOK_2026 — "SHIPPED 2026" DIGITAL MONOGRAPH</span>
-          <span class="stream-banner__mode">[ZERO-FRICTION // &lt;60s]</span>
-        </div>
-
-        <!-- EXPRESS FORM ENGINE (7 INPUTS + 1 CONSENT + COMMIT) -->
-        <form id="submissionForm" onsubmit="return false;">
-
-          <!-- INPUTS 1–4: AUTHOR RECORD -->
-          <div class="editor-section">
-            <div class="editor-section__label">
-              <span>[01–04 // AUTHOR &amp; ISBN RECORD]</span>
-              <span class="step-badge">ALL REQUIRED</span>
-            </div>
-            <div class="editor-fields-grid">
-              <div class="field-row">
-                <label class="field-label" for="authorName">AUTHOR_NAME:*</label>
-                <input type="text" id="authorName" class="field-input" placeholder="Full Name / Author Byline (printed on ISBN chapter record)" autocomplete="name" required />
-              </div>
-              <div class="field-row">
-                <label class="field-label" for="authorEmail">EMAIL_ADDR:*</label>
-                <input type="email" id="authorEmail" class="field-input" placeholder="Active email for acceptance notice &amp; verification ID" autocomplete="email" required />
-              </div>
-              <div class="field-row">
-                <label class="field-label" for="authorAffiliation">AFFILIATION:*</label>
-                <input type="text" id="authorAffiliation" class="field-input" placeholder="College, University, or Org (e.g., St. Joseph's Institute of Technology, Chennai)" required />
-              </div>
-              <div class="field-row">
-                <label class="field-label" for="profileUrl">PROFILE_URL:*</label>
-                <input type="url" id="profileUrl" class="field-input" placeholder="https://github.com/username or https://linkedin.com/in/username" required />
-              </div>
-            </div>
-          </div>
-
-          <!-- INPUTS 5–6: PROJECT & ARTIFACT -->
-          <div class="editor-section">
-            <div class="editor-section__label">
-              <span>[05–06 // CHAPTER HEADLINE &amp; ARTIFACT]</span>
-              <span class="step-badge">ALL REQUIRED</span>
-            </div>
-            <div class="editor-fields-grid">
-              <div class="field-row">
-                <label class="field-label" for="projectTitle">PROJECT_TITLE:*</label>
-                <input type="text" id="projectTitle" class="field-input field-input--headline" placeholder="System / Paper / Project Headline for the Table of Contents" required />
-              </div>
-              <div class="field-row">
-                <label class="field-label" for="repoOrDemoUrl">REPO_OR_DEMO:*</label>
-                <input type="url" id="repoOrDemoUrl" class="field-input" placeholder="https://github.com/user/repo or live demo / benchmark URL" required />
-              </div>
-            </div>
-          </div>
-
-          <!-- INPUT 7: PAYLOAD INPUT (TECHNICAL SUMMARY) -->
-          <div class="editor-section editor-section--body">
-            <div class="editor-section__label">
-              <span>[07 // PAYLOAD_INPUT (TECHNICAL SUMMARY / ABSTRACT)]</span>
-              <span class="char-counter" id="charCounter">WORDS: 0 (RECOMMENDED: 150–800 WORDS)</span>
-            </div>
-
-            <textarea id="payloadSummary" class="field-input field-textarea field-textarea--body" placeholder="PASTE CONCISE TECHNICAL SUMMARY / ABSTRACT (150–800 words):
-
-Describe what you built, the core architecture or research insight, benchmarks/results, and key engineering lessons learned." rows="12" required></textarea>
-          </div>
-
-          <!-- SINGLE MANDATORY LEGAL CONSENT CHECKBOX -->
-          <div class="editor-section">
-            <div class="editor-section__label">
-              <span>[LEGAL_CONSENT // ISBN MONOGRAPH LICENSE]</span>
-              <span class="step-badge">MANDATORY</span>
-            </div>
-            <label class="check-row check-row--consent">
-              <input type="checkbox" id="checkIsbnConsent" class="check-input" required />
-              <span class="check-label">I confirm this is my original engineering work and grant <strong>The Builder Protocol Press</strong> a non-exclusive license to publish it as an authored chapter in the <strong>2026 ISBN Digital Monograph</strong> (I retain 100% copyright ownership).</span>
-            </label>
-          </div>
-
-          <!-- ACTION COMPILER (COMMIT BUTTON) -->
-          <div class="action-compiler">
-            <div class="action-compiler__status" id="compilerStatus">
-              <span class="action-compiler__status-label">PAYLOAD COMPILER ENGINE:</span>
-              <span class="action-compiler__status-value" id="compilerStatusValue">AWAITING 7 REQUIRED INPUTS + CONSENT</span>
-            </div>
-
-            <button type="button" class="action-compiler__btn" id="submitBtn" disabled>
-              [ COMMIT YEARBOOK PAYLOAD // GENERATE TX_HASH → ]
-            </button>
-
-            <div class="action-compiler__hash" id="compilerHash">
-              TX_HASH: NOT_COMPUTED // STANDBY
-            </div>
-          </div>
-
-        </form>
-      </section>
-
-      <!-- DIVIDER -->
-      <div class="col-divider"></div>
-
-      <!-- RIGHT COLUMN: LICENSING MANIFEST & RIGHTS (25%) -->
-      <aside class="col col--right">
-        <div class="col__header">
-          <span class="col__header-tag">[PANEL_R]</span>
-          <span class="col__header-title">LICENSING MANIFEST</span>
-        </div>
-        <div class="col__subheader">SHIPPED 2026 // ISBN MONOGRAPH TERMS</div>
-
-        <!-- Block 1: Copyright Ownership -->
-        <div class="manifest-block">
-          <div class="manifest-block__header">[SECTION_01] RIGHT TO USE &amp; ISBN</div>
-          <pre class="manifest-code"><code>PUBLICATION:  SHIPPED 2026
-FORMAT:       ISBN Digital Monograph
-LICENSE:      Non-Exclusive Chapter Grant
-COPYRIGHT:    100% Author-Retained
-
-TERMS:
-  - Author retains full copyright
-    ownership of original work.
-  - The Builder Protocol Press gets
-    non-exclusive rights to print,
-    format, and distribute as a
-    chapter in SHIPPED 2026.
-  - Author byline &amp; affiliation are
-    indexed in the ISBN record.</code></pre>
-        </div>
-
-        <!-- Block 2: Provenance -->
-        <div class="manifest-block">
-          <div class="manifest-block__header">[SECTION_02] ORIGINALITY PROVENANCE</div>
-          <pre class="manifest-code"><code>VERIFICATION: Repo / Demo + Editorial
-AI_POLICY:    Human Accountability
-
-REQUIREMENTS:
-  - Work must be original engineering
-    or research by the credited author.
-  - REPO_OR_DEMO_URL must resolve to
-    a verifiable build, paper, or demo.
-  - Plagiarism or fabricated results
-    trigger immediate rejection.</code></pre>
-        </div>
-
-        <!-- Block 3: Distribution Terms -->
-        <div class="manifest-block">
-          <div class="manifest-block__header">[SECTION_03] DISTRIBUTION TERMS</div>
-          <pre class="manifest-code"><code>ACCESS_MODEL: Digital Monograph + Web
-SUBMISSION:   $0.00 (Free)
-BACKEND_DB:   Supabase PostgreSQL +
-              Encrypted Storage Bucket
-
-RETENTION:
-  - Accepted chapters are archived
-    permanently in SHIPPED 2026.
-  - Authors receive digital edition
-    &amp; official chapter citation.
-  - Authors may republish their own
-    chapter elsewhere at any time.</code></pre>
-        </div>
-
-        <div class="col__footer">
-          <span class="col__footer-line">─────────────────────────</span>
-          <div class="col__footer-meta">
-            <span>IMPRINT: The Builder Protocol Press</span>
-            <span>EDITION: SHIPPED 2026</span>
-            <span>STORAGE: <span id="dbConnectionStatus">CHECKING...</span></span>
-          </div>
-        </div>
-      </aside>
-
-    </main>
-  </section>
-
-  <!-- =========================================================
-       VIEW 3: EDITORIAL GUIDELINES
-       ========================================================= -->
-  <section id="view-guidelines" class="view-panel">
-    <div class="doc-container">
-      <div class="doc-header">
-        <div class="doc-header__tag">[TBP_PUBLIC_MANUAL // DOC_ID: SHIPPED-2026]</div>
-        <h1 class="doc-header__title">SHIPPED 2026 — MONOGRAPH GUIDELINES</h1>
-        <div class="doc-header__meta">Edition 2026 │ The Builder Protocol Press</div>
-      </div>
-
-      <div class="doc-body">
-        <div class="doc-section">
-          <h2>1. ABOUT SHIPPED 2026</h2>
-          <p>
-            <strong>SHIPPED 2026</strong> is the year-end ISBN Digital Monograph published by The Builder Protocol Press. It documents real engineering systems, research breakthroughs, open-source tools, and technical artifacts shipped by builders throughout 2026.
-          </p>
-        </div>
-
-        <div class="doc-section">
-          <h2>2. EXPRESS SUBMISSION REQUIREMENTS</h2>
-          <ul>
-            <li><strong>Author &amp; Affiliation:</strong> Provide your real name or approved byline and institutional/organizational affiliation for the official ISBN chapter record.</li>
-            <li><strong>Verifiable Artifact:</strong> Every submission must link to a live GitHub repository, deployed demo, or benchmark report.</li>
-            <li><strong>Payload:</strong> Submit either a 150–800 word technical summary directly in the matrix OR upload a complete <code>.pdf</code>, <code>.docx</code>, or <code>.md</code> manuscript (max 15 MB).</li>
-            <li><strong>Originality:</strong> All work must be original and properly attribute third-party libraries, datasets, or co-contributors.</li>
-          </ul>
+        <div class="field">
+          <label for="tags" class="field__label">TOPIC TAGS <span class="req">*</span></label>
+          <input type="text" id="tags" name="tags" class="field__input field__input--mono" placeholder="distributed-systems, crdts, local-first, architecture" required />
+          <span class="field__hint">Comma-separated keywords (parsed into string[])</span>
         </div>
       </div>
-    </div>
-  </section>
 
-  <!-- =========================================================
-       VIEW 4: POLICIES & RIGHTS
-       ========================================================= -->
-  <section id="view-policies" class="view-panel">
-    <div class="doc-container">
-      <div class="doc-header">
-        <div class="doc-header__tag">[LEGAL_FOUNDATION // CODEX-P]</div>
-        <h1 class="doc-header__title">EDITORIAL POLICIES &amp; AUTHOR RIGHTS</h1>
-        <div class="doc-header__meta">Governing All Submissions to SHIPPED 2026</div>
-      </div>
-
-      <div class="doc-body">
-        <div class="policy-card">
-          <h3>POLICY A // AUTHOR-RETAINED COPYRIGHT</h3>
-          <p>
-            Authors retain 100% copyright ownership of their original engineering work. Submitting grants The Builder Protocol Press a non-exclusive license to publish, format, and distribute the work as an authored chapter in the 2026 ISBN Digital Monograph.
-          </p>
-          <div class="code-cite">Reference: Indian Copyright Act, 1957 (Sections 18 &amp; 19) &amp; Berne Convention standards.</div>
+      <!-- SECTION 2: AUTHOR METADATA -->
+      <div class="form-section">
+        <div class="form-section__header">
+          <span class="form-section__num">02</span>
+          <h2 class="form-section__title">Author Metadata</h2>
         </div>
 
-        <div class="policy-card">
-          <h3>POLICY B // EDITORIAL INDEPENDENCE &amp; INTEGRITY</h3>
-          <p>
-            Editorial selection is strictly merit-based. Payment or sponsorship never guarantees inclusion. Fabricated benchmarks or plagiarized code/text result in immediate disqualification.
-          </p>
-        </div>
-
-        <div class="policy-card">
-          <h3>POLICY C // DATA &amp; PRIVACY</h3>
-          <p>
-            Submission metadata and uploaded manuscripts are stored securely in Supabase and used solely for editorial review, ISBN chapter indexing, and publication correspondence.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- =========================================================
-       VIEW 5: FREQUENTLY ASKED QUESTIONS (FAQ)
-       ========================================================= -->
-  <section id="view-faq" class="view-panel">
-    <div class="doc-container">
-      <div class="doc-header">
-        <div class="doc-header__tag">[SYSTEM_QUERY // REPOSITORY]</div>
-        <h1 class="doc-header__title">FREQUENTLY ASKED QUESTIONS</h1>
-        <div class="doc-header__meta">SHIPPED 2026 ISBN Monograph Inquiries</div>
-      </div>
-
-      <div class="doc-body faq-accordion">
-        <div class="faq-item">
-          <div class="faq-q">How long does it take to submit to SHIPPED 2026?</div>
-          <div class="faq-a">Under 60 seconds. The Express Payload Matrix requires only 7 clean fields and a single consent checkbox.</div>
-        </div>
-        <div class="faq-item">
-          <div class="faq-q">Do I need to upload a PDF if I paste a summary?</div>
-          <div class="faq-a">No. You can EITHER paste a 150–800 word technical summary OR upload a .pdf / .docx / .md file (up to 15 MB).</div>
-        </div>
-        <div class="faq-item">
-          <div class="faq-q">Will The Builder Protocol Press own my project or copyright?</div>
-          <div class="faq-a">No. You retain 100% copyright ownership. You only grant a non-exclusive license for chapter publication in the 2026 ISBN Digital Monograph.</div>
-        </div>
-        <div class="faq-item">
-          <div class="faq-q">Is there any submission or ISBN fee?</div>
-          <div class="faq-a">No. Submitting and being published in SHIPPED 2026 is completely free ($0.00).</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- =========================================================
-       VIEW 6: PRIVATE EDITORIAL DESK (INTERNAL DASHBOARD)
-       ========================================================= -->
-  <section id="view-desk" class="view-panel">
-    <div class="desk-container">
-      <div class="desk-header">
-        <div class="desk-header__info">
-          <span class="desk-badge">[INTERNAL_SYSTEM // EDITORIAL_DESK]</span>
-          <h2>SHIPPED 2026 EDITORIAL DESK</h2>
-          <p>ISBN_YEARBOOK_2026 Submissions Queue • Supabase / Local Sync</p>
-        </div>
-        <div class="desk-header__stats">
-          <div class="stat-box">
-            <span class="stat-box__val" id="statTotal">0</span>
-            <span class="stat-box__lbl">TOTAL SUBMISSIONS</span>
+        <div class="field-grid">
+          <div class="field">
+            <label for="authorName" class="field__label">NAME <span class="req">*</span></label>
+            <input type="text" id="authorName" name="authorName" class="field__input" placeholder="Full Name" required />
           </div>
-          <div class="stat-box">
-            <span class="stat-box__val" id="statReview">0</span>
-            <span class="stat-box__lbl">AWAITING REVIEW</span>
+          <div class="field">
+            <label for="authorHandle" class="field__label">HANDLE <span class="req">*</span></label>
+            <input type="text" id="authorHandle" name="authorHandle" class="field__input field__input--mono" placeholder="@username" required />
           </div>
-          <div class="stat-box">
-            <span class="stat-box__val" id="statRevision">0</span>
-            <span class="stat-box__lbl">REVISIONS REQ</span>
+        </div>
+
+        <div class="field">
+          <label for="authorRole" class="field__label">ROLE / AFFILIATION <span class="req">*</span></label>
+          <input type="text" id="authorRole" name="authorRole" class="field__input" placeholder="e.g., Systems Engineer at Acme / Independent Researcher" required />
+        </div>
+
+        <div class="field">
+          <label for="authorBio" class="field__label">SHORT BIO <span class="req">*</span></label>
+          <textarea id="authorBio" name="authorBio" class="field__textarea" rows="2" placeholder="1–2 sentences about your background and what you build." required></textarea>
+        </div>
+
+        <div class="field-grid">
+          <div class="field">
+            <label for="authorGithub" class="field__label">GITHUB</label>
+            <input type="text" id="authorGithub" name="authorGithub" class="field__input field__input--mono" placeholder="https://github.com/username" />
           </div>
-          <div class="stat-box">
-            <span class="stat-box__val" id="statAccepted">0</span>
-            <span class="stat-box__lbl">ACCEPTED</span>
+          <div class="field">
+            <label for="authorTwitter" class="field__label">TWITTER / X</label>
+            <input type="text" id="authorTwitter" name="authorTwitter" class="field__input field__input--mono" placeholder="https://x.com/username" />
           </div>
         </div>
       </div>
 
-      <!-- Controls & Filter Toolbar -->
-      <div class="desk-toolbar">
-        <div class="desk-search">
-          <input type="text" id="deskSearchInput" placeholder="Filter by Project Title, Author, Affiliation, or TX Hash..." oninput="filterDeskTable()" />
+      <!-- SECTION 3: LICENSING & AI DISCLOSURE -->
+      <div class="form-section">
+        <div class="form-section__header">
+          <span class="form-section__num">03</span>
+          <h2 class="form-section__title">Rights &amp; Provenance</h2>
         </div>
-        <div class="desk-filters">
-          <select id="deskStatusFilter" onchange="filterDeskTable()">
-            <option value="ALL">ALL STATUSES</option>
-            <option value="Received">Received</option>
-            <option value="Under Review">Under Review</option>
-            <option value="Revision">Revision</option>
-            <option value="Accepted">Accepted</option>
-            <option value="Scheduled">Scheduled</option>
-          </select>
-          <button class="btn btn--small" onclick="exportSubmissionsJSON()">[ EXPORT JSON ]</button>
+
+        <div class="field-grid">
+          <div class="field">
+            <label for="license" class="field__label">LICENSE <span class="req">*</span></label>
+            <input type="text" id="license" name="license" class="field__input field__input--mono" value="CC BY-SA 4.0 — Author-Retained" required />
+          </div>
+
+          <div class="field">
+            <label for="aiDisclosure" class="field__label">AI DISCLOSURE <span class="req">*</span></label>
+            <select id="aiDisclosureSelect" class="field__select">
+              <option value="Human-authored. No AI-generated prose.">Human-authored. No AI-generated prose.</option>
+              <option value="Human-authored. AI used for copy-editing and grammar only.">Human-authored. AI used for copy-editing and grammar only.</option>
+              <option value="Human-directed with AI assistance in research/drafting (verified by author).">Human-directed with AI assistance in research/drafting (verified by author).</option>
+              <option value="custom">Custom disclosure…</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field" id="aiCustomField" hidden>
+          <label for="aiDisclosureCustom" class="field__label">CUSTOM AI DISCLOSURE <span class="req">*</span></label>
+          <input type="text" id="aiDisclosureCustom" class="field__input" placeholder="Specify AI tools used and scope of assistance" />
         </div>
       </div>
 
-      <!-- Submissions Table -->
-      <div class="desk-table-wrapper">
-        <table class="desk-table" id="deskSubmissionsTable">
-          <thead>
-            <tr>
-              <th>TX HASH</th>
-              <th>PROJECT TITLE</th>
-              <th>AUTHOR &amp; AFFILIATION</th>
-              <th>ARTIFACT URL</th>
-              <th>PAYLOAD</th>
-              <th>STATUS</th>
-              <th>ACTIONS</th>
-            </tr>
-          </thead>
-          <tbody id="deskTableBody">
-            <!-- Dynamically populated -->
-          </tbody>
-        </table>
-      </div>
-
-      <!-- Live Payload Inspector Drawer -->
-      <div id="inspectorDrawer" class="inspector-drawer">
-        <div class="inspector-header">
-          <span id="inspectTitle">[PAYLOAD_INSPECTOR]</span>
-          <button class="toolbar-btn" onclick="closeInspector()">[ CLOSE × ]</button>
+      <!-- SECTION 4: MARKDOWN BODY WITH LIVE PREVIEW -->
+      <div class="form-section">
+        <div class="form-section__header form-section__header--split">
+          <div class="form-section__header-left">
+            <span class="form-section__num">04</span>
+            <h2 class="form-section__title">Manuscript Body (Markdown)</h2>
+          </div>
+          <div class="editor-tabs" role="tablist">
+            <button type="button" class="editor-tab active" data-tab="write" role="tab" aria-selected="true">WRITE</button>
+            <button type="button" class="editor-tab" data-tab="preview" role="tab" aria-selected="false">PREVIEW</button>
+          </div>
         </div>
-        <div class="inspector-body" id="inspectBody"></div>
-      </div>
-    </div>
-  </section>
 
-  <!-- =========================================================
-       SYSTEM FOOTER
-       ========================================================= -->
-  <footer class="sys-footer">
-    <div class="sys-footer__left">
+        <div class="editor-pane">
+          <textarea id="body" name="body" class="field__textarea field__textarea--body" rows="18" placeholder="## Introduction
+
+Write your manuscript in Markdown. Use `##` for section headings, fenced code blocks for snippets, and standard links for citations." required></textarea>
+          <div id="markdownPreview" class="markdown-preview" hidden></div>
+        </div>
+        <div class="editor-meta">
+          <span id="wordCount">0 words</span>
+          <span>MARKDOWN SUPPORTED</span>
+        </div>
+      </div>
+
+      <!-- ERROR BANNER -->
+      <div id="formError" class="form-error" hidden></div>
+
+      <!-- SUBMIT BAR -->
+      <div class="submit-bar">
+        <button type="submit" id="submitBtn" class="btn btn--primary btn--full">
+          Submit Manuscript for Editorial Review →
+        </button>
+      </div>
+
+    </form>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer__inner">
       <span>THE BUILDER PROTOCOL PRESS</span>
-      <span class="sys-footer__sep">│</span>
-      <span>SHIPPED 2026 // ISBN_YEARBOOK_2026</span>
-      <span class="sys-footer__sep">│</span>
-      <span id="footerStatus">ONLINE: EXPRESS MATRIX READY</span>
-    </div>
-    <div class="sys-footer__right">
-      <span id="footerWordCount">SUMMARY: 0 WORDS</span>
-      <span class="sys-footer__sep">│</span>
-      <span>ALL RIGHTS RESERVED © 2026</span>
+      <span>•</span>
+      <a href="https://article.thebuilderprotocol.me">article.thebuilderprotocol.me</a>
+      <span>•</span>
+      <a href="/shipped-2026/">SHIPPED 2026 Yearbook</a>
     </div>
   </footer>
 
